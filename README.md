@@ -19,6 +19,10 @@ The upstream *CleanYourTV* requires `minSdk 26` (Android 8.0), leaving out older
 1. **Android 6.0 AOSP Support (`minSdk 23`):** Framework calls for newer APIs are safely guarded with SDK checks and `coreLibraryDesugaring` for `java.time`.
 2. **Pre-configured with a dark 6-column grid layout:** Baked directly into `res/values/config.xml` with a pure black background, 6-column grid, and visible app labels—bypassing storage partition restrictions over ADB.
 
+<p align="center">
+  <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/lielue/cleanyourtv-aosp/main/docs/home-aosp.png" alt="CleanYourTV. Your TV, minus the ads. Strip the bloatware from any Android TV or Google TV over Wi-Fi and replace the ad-filled home screen with a clean launcher that looks like an Apple TV. No root, no cable, nothing uninstalled, and a one-line restore." width="800"></a>
+</p>
+
 ---
 
 ## 🛠 Technical Changes & Device Notes
@@ -28,7 +32,7 @@ Detailed technical adjustments across Gradle desugaring, UI/bitmap guards, netwo
 ### Tested Devices & Known Quirks:
 >  **Hyundai HYLED4916iM4K (Android 6.0 AOSP):** Working and survives reboots. Pressing **Home** lets you set CleanYourTV as default without disabling the stock launcher (which is restricted by system permissions). *Known quirk:* Exiting Android Settings briefly drops you back to the stock launcher, though pressing **Home** immediately restores CleanYourTV.
 
-## 📦 Installation (Sideloading via ADB / Bugjaeger)
+## 📦 Installation (Sideloading via ADB / Bugjaeger, via USB Flash Drive)
 
 1. Download the latest `.apk` from the **[Releases](../../releases)** section.
 2. Install it on your TV using one of the following methods:
