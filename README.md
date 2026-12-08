@@ -4,6 +4,13 @@ A lightweight, ad-free fork of **[CleanYourTV](https://github.com)** backported 
 
 ---
 
+> **Target Devices & Scope:**  
+> This fork is specifically tailored for **legacy, non-certified Smart TVs running Android 6.0+ AOSP (API 23)** (such as Hyundai, Konka, Elife, Miray, and older AOC models) that feature a native Home launcher picker (*"Always"* / *"Just once"*).
+>
+> While the APK can be installed on modern certified **Android TV / Google TV** devices (like Walmart Onn 4K or TiVo Stream 4K), those systems block third-party launchers on cold boot and require device-specific ADB debloating and background guard services. If you are using a modern certified streaming box, please follow the official [Gathin23/cleanyourtv](https://github.com) repository.
+
+---
+
 ## 🎯 Motivation & Key Features
 
 The upstream *CleanYourTV* requires `minSdk 26` (Android 8.0), leaving out older 4K/HD Smart TVs (such as **Hyundai, Konka, Elife, Miray, and AOC**) running Android 6.0 AOSP.
