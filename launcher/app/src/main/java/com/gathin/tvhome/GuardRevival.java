@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.os.Build;
 import android.os.UserManager;
 import android.service.notification.NotificationListenerService;
 
@@ -20,7 +21,7 @@ public class GuardRevival extends NotificationListenerService {
     @Override
     public void onListenerConnected() {
         UserManager users = getSystemService(UserManager.class);
-        if (users != null && !users.isUserUnlocked()) {
+        if (Build.VERSION.SDK_INT >= 24 && users != null && !users.isUserUnlocked()) {
             if (unlocked != null) return;
             unlocked = new BroadcastReceiver() {
                 @Override
@@ -30,7 +31,7 @@ public class GuardRevival extends NotificationListenerService {
                 }
             };
             registerReceiver(unlocked, new IntentFilter(Intent.ACTION_USER_UNLOCKED));
-            if (users.isUserUnlocked()) {
+            if (Build.VERSION.SDK_INT < 24 || users.isUserUnlocked()) {
                 stopWaiting();
                 GuardKeep.ensureHomeKey(this);
             }
