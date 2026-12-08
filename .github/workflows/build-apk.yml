@@ -1,0 +1,42 @@
+name: Build CleanYourTV AOSP APK
+
+on:
+  workflow_dispatch: # Permite lanzarlo manualmente con un botón desde la pestaña Actions
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-34 build-tools;34.0.0
+
+      - name: Dar permisos de ejecución al Gradle Wrapper
+        run: chmod +x launcher/gradlew
+
+      - name: Validar Lint y Compilar APK (Release)
+        working-directory: launcher
+        run: ./gradlew --no-daemon lintRelease assembleRelease --stacktrace
+
+      - name: Mostrar tamaño del APK
+        run: |
+          size=$(stat -c %s launcher/app/build/outputs/apk/release/app-release.apk)
+          echo "Release APK size: $((size / 1024)) KB"
+
+      - name: Subir el APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: cleanyourtv-aosp-release
+          path: launcher/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
