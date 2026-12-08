@@ -87,7 +87,10 @@ final class GuardKeep {
     /** Drops the service from the list and puts it back on the next SCREEN_ON. The process has to stay up. */
     static void stepOut(AccessibilityService service) {
         watchScreenOn(service.getApplicationContext());
-        service.disableSelf();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            service.disableSelf();
+        }
+
     }
 
     private static void watchScreenOn(Context app) {
