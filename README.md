@@ -1,4 +1,42 @@
-> **Fork CleanYourTV AOSP 6.0 (API 23)** with Midnight theme.
+# CleanYourTV AOSP (Android 6.0 / API 23 Fork)
+
+A lightweight, ad-free fork of **[CleanYourTV](https://github.com)** backported to legacy Smart TVs running **Android 6.0 AOSP (API 23)** while preserving compatibility with modern Android TV and Google TV devices.
+
+---
+
+## 🎯 Motivation & Key Features
+
+The upstream *CleanYourTV* requires `minSdk 26` (Android 8.0), leaving out older 4K/HD Smart TVs (such as **Hyundai, Konka, Elife, Miray, and AOC**) running Android 6.0 AOSP.
+
+### Key Enhancements:
+1. **Android 6.0 AOSP Support (`minSdk 23`):** Framework calls for newer APIs are safely guarded with SDK checks and `coreLibraryDesugaring` for `java.time`.
+2. **Pre-configured with a dark 6-column grid layout:** Baked directly into `res/values/config.xml` with a pure black background, 6-column grid, and visible app labels—bypassing storage partition restrictions over ADB.
+
+---
+
+## 🛠 Technical Changes & Device Notes
+
+Detailed technical adjustments across Gradle desugaring, UI/bitmap guards, networking, and service handling can be found in the repository codebase. 
+
+### Tested Devices & Known Quirks:
+>  **Hyundai HYLED4916iM4K (Android 6.0 AOSP):** Working and survives reboots. Pressing **Home** lets you set CleanYourTV as default without disabling the stock launcher (which is restricted by system permissions). *Known quirk:* Exiting Android Settings briefly drops you back to the stock launcher, though pressing **Home** immediately restores CleanYourTV.
+
+> **ONN. Android TV 4K UHD Streaming Device** (Google TV)
+> **Behavior:** Fully functional, retaining all standard features of the upstream project.
+---
+
+## 📦 Installation (Sideloading via ADB / Bugjaeger)
+
+1. Download the latest `.apk` from the **[Releases](../../releases)** section.
+2. Install it on your TV using one of the following methods:
+   * **Via Bugjaeger (from an Android phone):** Connect to your TV over ADB, go to the **Packages** tab, tap the **`+`** button, and select the downloaded `.apk`.
+   * **Via USB Flash Drive:** Copy the `.apk` to a USB drive, plug it into the TV, and open it using any file manager (you may need to enable *"Unknown sources"* under *Settings > Security*).
+3. **On Android 6.0 AOSP TVs:** Press **Home** and select **CleanYourTV** as default (*"Always"*).
+4. **On Google TV / Android TV devices:** Disable the stock launcher via ADB if needed:
+   ```bash
+   pm disable-user --user 0 com.google.android.apps.tv.launcherx
+   ```
+
 
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Your TV, minus the ads. Strip the bloatware from any Android TV or Google TV over Wi-Fi and replace the ad-filled home screen with a clean launcher that looks like an Apple TV. No root, no cable, nothing uninstalled, and a one-line restore." width="800"></a>
